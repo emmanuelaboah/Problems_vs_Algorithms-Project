@@ -1,0 +1,23 @@
+name: Python exercise checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare rotated search with a linear scan
+        run: python3 -W error "Rotated Sorted Array/Rotated Sorted Array.py"
+      - name: Check exact routes and fallback handlers
+        run: python3 -W error "HTTP Router/HTTPRouter.py"
+      - name: Check extrema on empty and nonempty inputs
+        run: python3 -W error "Unsorted Integer Array/Unsorted Integer Array.py"

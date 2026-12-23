@@ -1,29 +1,22 @@
 def get_min_max(ints):
-    """
-    Return a tuple(min, max) out of list of unsorted integers.
-
-    Args:
-       ints(list): list of integers containing one or more integers
-    """
-    if not ints:
-        return
-
-    answer = [-float('inf'), float('inf')]
-    for num in ints:
-        if num > answer[0]:
-            answer[0] = num
-        if num < answer[1]:
-            answer[1] = num
-    return (answer[1], answer[0])
+    """Return both extrema in one pass, or None for an empty input."""
+    values = iter(ints)
+    try:
+        smallest = largest = next(values)
+    except StopIteration:
+        return None
+    for value in values:
+        if value < smallest:
+            smallest = value
+        elif value > largest:
+            largest = value
+    return smallest, largest
 
 
-## Example Test Case of Ten Integers
-import random
-
-l = [i for i in range(0, 10)]  # a list containing 0 - 9
-random.shuffle(l)
-
-print ("Pass" if ((0, 9) == get_min_max(l)) else "Fail")
-print("Pass" if (None is get_min_max([])) else "Fail") 
-print("Pass" if ((0, 0) == get_min_max([0])) else "Fail")  
-print("Pass" if ((0, 9) == get_min_max([0])) else "Fail")  
+if __name__ == "__main__":
+    assert get_min_max([]) is None
+    assert get_min_max([0]) == (0, 0)
+    assert get_min_max([3, -1, 9, -1, 0]) == (-1, 9)
+    assert get_min_max(list(range(10))) == (0, 9)
+    assert get_min_max(iter([2, -3, 4])) == (-3, 4)
+    print("Min/max checks passed")

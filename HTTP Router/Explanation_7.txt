@@ -1,2 +1,3 @@
-The solution to this problem takes n webpages and stores the same number (n) to the trie and so this is equivalent to a space complexity of O(n).
-Lastly, the search algorithm for the path also checks the same number (n) of webpages and this results in a time complexity is O(n).
+For a path of L characters, splitting the path and looking up its segments
+takes O(L) expected time and O(L) temporary space. The trie stores shared
+prefixes once. Storage is bounded by the total length of registered paths.

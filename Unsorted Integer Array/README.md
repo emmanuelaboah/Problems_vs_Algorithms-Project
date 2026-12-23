@@ -1,5 +1,3 @@
-## Max and Min in a Unsorted Array
+# Minimum and maximum in one pass
 
-In this problem, I was required to look for smallest and largest integer from a list of unsorted integers. 
-
-The code should run in O(n) time. I was not supposed to use Python's inbuilt functions to find min and max.
+[The scan](Unsorted%20Integer%20Array.py) tracks the smallest and largest values seen so far. It returns a pair for a nonempty list and `None` for an empty one.

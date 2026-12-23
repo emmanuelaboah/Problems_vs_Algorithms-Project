@@ -1,10 +1,5 @@
-## HTTPRouter using a Trie
+# Routing with a trie
 
-For this project I was required to implement an HTTPRouter like you would find in a typical web server using the Trie data structure.
+The [router](HTTPRouter.py) stores a handler at the end of a path. Registering `/home/about` creates a node for `home`, but a lookup for `/home` returns the fallback until that path has its own handler. Leading, trailing and repeated slashes are ignored. An empty string returns the fallback.
 
-There are many different implementations of HTTP Routers such as regular expressions or simple string matching, but the Trie is an excellent and very efficient data structure for this purpose.
-
-The purpose of an HTTP Router is to take a URL path like "/", "/about", or "/blog/2019-01-15/my-awesome-blog-post" and figure out what content to return. 
-
-In a dynamic web server, the content will often come from a block of code called a handler.
-
+Run `python HTTPRouter.py` here to check exact matches, missing routes and handler replacement.
