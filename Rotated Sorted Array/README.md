@@ -1,12 +1,3 @@
-## Search in a Rotated Sorted Array
+# Search in a rotated array
 
-In this problem, you are given a sorted array which is rotated at some random pivot point.
-Example: [0,1,2,4,5,6,7] might become [4,5,6,7,0,1,2]
-
-You are given a target value to search. If found in the array return its index, otherwise return -1.
-
-Example:
-Input: `nums = [4,5,6,7,0,1,2], target = 0, Output: 4`
-
-You can assume there are no duplicates in the array and your algorithm's runtime complexity must be in the order of `O(log n)`.
-
+For distinct values, at least one half of the current interval is sorted. The [search](Rotated%20Sorted%20Array.py) checks whether the target belongs in that half and discards the other half if it does. Searching `[4, 5, 6, 7, 0, 1, 2]` for 0 returns index 4. An absent target returns −1.
